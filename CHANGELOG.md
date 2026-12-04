@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 - 2026-12-04
+
+- Add a **Remove from Dock** option to the Dock icon context menu (localized to match the macOS system language) to immediately hide the Dock icon while keeping the app running in the menu bar.
+- Add a persistent **Show Dock Icon** toggle in the application menu so the Dock icon can be restored anytime.
+- Prevent automatic screen lock while closed-lid awake mode is active.
+
 ## 1.3.0 - 2026-09-20
 
 - Add persistent language switching for Simplified Chinese, Traditional Chinese, and English, including status messages, errors, menus, and time formatting.

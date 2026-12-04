@@ -63,7 +63,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
         let menu = NSMenu()
         let removeItem = NSMenuItem(
-            title: store.text(.removeFromDock),
+            title: AppLanguage.system.text(.removeFromDock),
             action: #selector(removeFromDock),
             keyEquivalent: ""
         )

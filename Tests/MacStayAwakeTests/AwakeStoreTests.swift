@@ -422,6 +422,12 @@ final class AwakeStoreTests: XCTestCase {
             XCTAssertEqual(store.text(.removeFromDock), removeText)
             XCTAssertEqual(store.text(.showInDock), showText)
         }
+
+        XCTAssertEqual(AppLanguage.fromSystemIdentifier("en-US"), .english)
+        XCTAssertEqual(AppLanguage.fromSystemIdentifier("zh-Hans-CN"), .simplifiedChinese)
+        XCTAssertEqual(AppLanguage.fromSystemIdentifier("zh-Hant-HK"), .traditionalChinese)
+        XCTAssertEqual(AppLanguage.fromSystemIdentifier("zh-TW"), .traditionalChinese)
+        XCTAssertEqual(AppLanguage.fromSystemIdentifier(nil), .english)
     }
 }
 

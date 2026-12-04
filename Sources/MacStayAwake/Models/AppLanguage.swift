@@ -21,6 +21,21 @@ enum AppLanguage: String, CaseIterable {
         }
     }
 
+    static func fromSystemIdentifier(_ identifier: String?) -> AppLanguage {
+        guard let id = identifier?.lowercased() else { return .english }
+        if id.hasPrefix("zh-hant") || id.hasPrefix("zh_tw") || id.hasPrefix("zh_hk") || id.hasPrefix("zh-tw") || id.hasPrefix("zh-hk") {
+            return .traditionalChinese
+        }
+        if id.hasPrefix("zh") {
+            return .simplifiedChinese
+        }
+        return .english
+    }
+
+    static var system: AppLanguage {
+        fromSystemIdentifier(Locale.preferredLanguages.first)
+    }
+
     func text(_ key: AppText) -> String {
         let translations: (simplified: String, traditional: String, english: String)
         switch key {
