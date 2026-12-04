@@ -98,6 +98,10 @@ enum AppLanguage: String, CaseIterable {
             translations = ("切换语言/Switch Language", "切換語言/Switch Language", "Switch Language")
         case .quit:
             translations = ("退出", "結束", "Quit")
+        case .removeFromDock:
+            translations = ("从程序坞中移除", "從 Dock 移除", "Remove from Dock")
+        case .showInDock:
+            translations = ("显示程序坞图标", "顯示 Dock 圖標", "Show Dock Icon")
         case .appMenu:
             translations = ("应用菜单", "應用程式選單", "App Menu")
         case .currentStatus:
@@ -127,6 +131,6 @@ enum AppText {
     case enabled, disabled, unconfirmed, notChecked, keepAwake, useNormal
     case readStatusFailed, enableFailed, restoreFailed, confirmStatusFailed, autoLockFailed
     case allowSleepHint, enableAwakeHint, autoCheck
-    case standardAppearance, frostedGlass, midnight, warmSand, appearance, switchLanguage, quit, appMenu
+    case standardAppearance, frostedGlass, midnight, warmSand, appearance, switchLanguage, quit, removeFromDock, showInDock, appMenu
     case currentStatus, preventSystemSleep, preventAutoLock, lastChecked, actualSystemStatus
 }

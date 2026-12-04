@@ -388,6 +388,41 @@ final class AwakeStoreTests: XCTestCase {
             store.toggle()
         }
     }
+
+    func testShowInDockDefaultsToTrueAndPersistsRemovalAndToggle() {
+        let suiteName = "MacStayAwakeTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let store = AwakeStore(service: FakeAwakeService(), displayService: FakeAwakeService(), defaults: defaults)
+        XCTAssertTrue(store.showInDock)
+
+        store.removeFromDock()
+        XCTAssertFalse(store.showInDock)
+
+        let reloaded = AwakeStore(service: FakeAwakeService(), displayService: FakeAwakeService(), defaults: defaults)
+        XCTAssertFalse(reloaded.showInDock)
+
+        reloaded.toggleShowInDock()
+        XCTAssertTrue(reloaded.showInDock)
+
+        let reloadedAgain = AwakeStore(service: FakeAwakeService(), displayService: FakeAwakeService(), defaults: defaults)
+        XCTAssertTrue(reloadedAgain.showInDock)
+    }
+
+    func testDockMenuTextsUseSelectedLanguage() {
+        let store = makeStore(service: FakeAwakeService())
+
+        for (language, removeText, showText) in [
+            (AppLanguage.simplifiedChinese, "从程序坞中移除", "显示程序坞图标"),
+            (.traditionalChinese, "從 Dock 移除", "顯示 Dock 圖標"),
+            (.english, "Remove from Dock", "Show Dock Icon")
+        ] {
+            store.language = language
+            XCTAssertEqual(store.text(.removeFromDock), removeText)
+            XCTAssertEqual(store.text(.showInDock), showText)
+        }
+    }
 }
 
 private final class FakeAwakeService: AwakeService {

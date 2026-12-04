@@ -22,10 +22,14 @@ struct AppMenuButton: NSViewRepresentable {
     func updateNSView(_ button: NSPopUpButton, context: Context) {
         let coordinator = context.coordinator
         coordinator.parent = self
-        if coordinator.renderedAppearance != appearanceValue || coordinator.renderedLanguage != store.language {
+        if coordinator.renderedAppearance != appearanceValue
+            || coordinator.renderedLanguage != store.language
+            || coordinator.renderedShowInDock != store.showInDock
+        {
             button.menu = coordinator.makeMenu()
             coordinator.renderedAppearance = appearanceValue
             coordinator.renderedLanguage = store.language
+            coordinator.renderedShowInDock = store.showInDock
         }
         let appearance = AppAppearance(rawValue: appearanceValue) ?? .standard
         button.contentTintColor = NSColor(appearance.primaryText)
@@ -38,6 +42,7 @@ struct AppMenuButton: NSViewRepresentable {
         var parent: AppMenuButton
         var renderedAppearance: String?
         var renderedLanguage: AppLanguage?
+        var renderedShowInDock: Bool?
 
         init(parent: AppMenuButton) {
             self.parent = parent
@@ -93,6 +98,16 @@ struct AppMenuButton: NSViewRepresentable {
             languageItem.image = NSImage(systemSymbolName: "globe", accessibilityDescription: nil)
             languageItem.submenu = languageMenu
             menu.addItem(languageItem)
+
+            let dockItem = NSMenuItem(
+                title: parent.store.text(.showInDock),
+                action: #selector(toggleShowInDock),
+                keyEquivalent: ""
+            )
+            dockItem.target = self
+            dockItem.state = parent.store.showInDock ? .on : .off
+            dockItem.image = NSImage(systemSymbolName: "dock.rectangle", accessibilityDescription: nil)
+            menu.addItem(dockItem)
             menu.addItem(.separator())
 
             let quitItem = NSMenuItem(title: parent.store.text(.quit), action: #selector(quit), keyEquivalent: "q")
@@ -112,6 +127,10 @@ struct AppMenuButton: NSViewRepresentable {
             guard let rawValue = item.representedObject as? String,
                   let language = AppLanguage(rawValue: rawValue) else { return }
             parent.store.language = language
+        }
+
+        @objc private func toggleShowInDock() {
+            parent.store.toggleShowInDock()
         }
 
         @objc private func quit() {

@@ -12,6 +12,9 @@ final class AwakeStore: ObservableObject {
     @Published var language: AppLanguage {
         didSet { defaults.set(language.rawValue, forKey: "appLanguage") }
     }
+    @Published var showInDock: Bool {
+        didSet { defaults.set(showInDock, forKey: "showInDock") }
+    }
 
     private let service: AwakeService
     private let displayService: AwakeService
@@ -23,6 +26,15 @@ final class AwakeStore: ObservableObject {
         self.defaults = defaults
         self.language = defaults.string(forKey: "appLanguage")
             .flatMap(AppLanguage.init(rawValue:)) ?? .simplifiedChinese
+        self.showInDock = defaults.object(forKey: "showInDock") as? Bool ?? true
+    }
+
+    func removeFromDock() {
+        showInDock = false
+    }
+
+    func toggleShowInDock() {
+        showInDock.toggle()
     }
 
     func text(_ key: AppText) -> String {

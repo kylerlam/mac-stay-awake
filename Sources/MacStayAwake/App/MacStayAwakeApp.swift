@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 @main
@@ -17,9 +18,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let store = AwakeStore(service: PmsetAwakeService())
     private var statusItem: NSStatusItem?
     private var controlWindow: NSWindow?
+    private var dockVisibilityCancellable: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.regular)
+        applyActivationPolicy(showInDock: store.showInDock)
+        dockVisibilityCancellable = store.$showInDock
+            .dropFirst()
+            .sink { [weak self] showInDock in
+                self?.applyActivationPolicy(showInDock: showInDock)
+            }
 
         let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.isVisible = true
@@ -51,6 +58,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         showControlWindow()
         return true
+    }
+
+    func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
+        let menu = NSMenu()
+        let removeItem = NSMenuItem(
+            title: store.text(.removeFromDock),
+            action: #selector(removeFromDock),
+            keyEquivalent: ""
+        )
+        removeItem.target = self
+        menu.addItem(removeItem)
+        return menu
+    }
+
+    @objc private func removeFromDock() {
+        store.removeFromDock()
+    }
+
+    private func applyActivationPolicy(showInDock: Bool) {
+        let policy: NSApplication.ActivationPolicy = showInDock ? .regular : .accessory
+        guard NSApp.activationPolicy() != policy else { return }
+        NSApp.setActivationPolicy(policy)
+        if showInDock && controlWindow?.isVisible == true {
+            NSApp.activate(ignoringOtherApps: true)
+        }
     }
 
     @objc private func toggleControlWindow() {
