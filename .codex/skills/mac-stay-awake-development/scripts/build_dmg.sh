@@ -7,6 +7,10 @@ if [[ $# -ne 1 || -z "$1" ]]; then
 fi
 
 VERSION="${1#v}"
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+  echo "invalid semantic version: $1" >&2
+  exit 2
+fi
 APP_NAME="MacStayAwake"
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT_DIR="$(cd "$SKILL_DIR/../../.." && pwd)"

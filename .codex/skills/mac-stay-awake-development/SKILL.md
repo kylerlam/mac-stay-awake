@@ -1,6 +1,6 @@
 ---
 name: mac-stay-awake-development
-description: Develop, test, package, or release the Mac Stay Awake SwiftPM macOS app. Use for changes to Swift source, tests, Package.swift, assets, build scripts, app bundle configuration, project-local Codex files, DMG packaging, version tags, or GitHub Releases; always compile after changes and verify release artifacts before publishing.
+description: Develop, test, package, or release the Mac Stay Awake SwiftPM macOS app. Use for Swift source, tests, Package.swift, assets, build scripts, app-bundle configuration, DMG packaging, version tags, or GitHub Releases. Build executable changes; use static checks for documentation-only or Skill-only changes.
 ---
 
 # Mac Stay Awake Development
@@ -11,7 +11,7 @@ Keep changes narrow and preserve existing behavior outside the request.
 
 1. Inspect the current Git status before editing and preserve unrelated user changes.
 2. Make the smallest change that satisfies the request.
-3. After every source, test, asset, packaging, or build-script change, run:
+3. After every Swift source, test, asset, Package.swift, packaging, signing, bundle, or build-script change, run:
 
    ```bash
    ./script/build_and_run.sh --verify
@@ -19,14 +19,9 @@ Keep changes narrow and preserve existing behavior outside the request.
 
    This is the canonical build path because it compiles the SwiftPM executable, rebuilds `dist/MacStayAwake.app`, launches it, and verifies the process.
 4. Run `swift test` when behavior or testable logic changes.
-5. After changing only project-local documentation or Skill files, run at least:
-
-   ```bash
-   swift build
-   ```
-
-6. Do not report completion if compilation fails. Diagnose and fix the failure, then compile again.
-7. In the final response, state which build command ran and whether it succeeded.
+5. After changing only Markdown, Skill instructions, or other non-executable documentation, validate frontmatter, links, paths, and command examples. Do not run a build solely for a documentation-only change.
+6. Do not report executable changes complete if compilation fails. Diagnose and fix the failure, then compile again.
+7. In the final response, state which build or static checks ran and whether they succeeded.
 
 ## Release workflow
 

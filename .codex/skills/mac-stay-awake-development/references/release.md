@@ -5,7 +5,17 @@ Follow this sequence for a Mac Stay Awake release. Preserve unrelated worktree c
 ## 1. Prepare
 
 1. Inspect `git status --short --branch`, recent commits, existing tags, and the remote.
-2. Determine the semantic version from the user request or current release work. Never silently overwrite an existing tag or Release.
+2. Determine the semantic version from the user request or the repository `VERSION` file. Never silently overwrite an existing tag or Release. When no version was supplied, run:
+
+   ```bash
+   VERSION="$(tr -d '[:space:]' < VERSION)"
+   [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || {
+     echo "invalid VERSION: $VERSION" >&2
+     exit 1
+   }
+   ```
+
+   If the user supplied a version, normalize an optional leading `v`, validate the same semantic-version shape, and confirm it matches the intended release files.
 3. Confirm the source contains the intended version and release notes.
 4. Run:
 
@@ -18,7 +28,7 @@ Follow this sequence for a Mac Stay Awake release. Preserve unrelated worktree c
 
 ## 2. Tag
 
-Create an annotated tag on the verified release commit and push it:
+Create an annotated tag on the verified release commit and push it only after `VERSION` has been set and validated in the current shell:
 
 ```bash
 git tag -a "v$VERSION" -m "Mac Stay Awake v$VERSION"
